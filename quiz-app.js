@@ -731,7 +731,7 @@ class QuizUI {
         overlay.innerHTML = `
             <div style="width:100%;max-width:740px;">
                 <div style="text-align:center;margin-bottom:2rem;">
-                    <div style="font-size:.85rem;color:var(--muted,#64748b);margin-bottom:.3rem;">GrantApp AI · JAMB Practice</div>
+                    <div style="font-size:.85rem;color:var(--muted,#64748b);margin-bottom:.3rem;">jambgranted · JAMB Practice</div>
                     <h1 style="font-size:1.6rem;font-weight:700;margin:0 0 .75rem;">Your Results</h1>
                     <div style="font-size:3.8rem;font-weight:800;color:var(--accent,#818cf8);line-height:1;">${finalStr}<span style="font-size:1.4rem;color:var(--muted,#64748b);"> / ${TOTAL_MARKS}</span></div>
                     <div style="margin:.6rem 0;font-size:1.05rem;">${pct}% &nbsp;·&nbsp; <span style="color:${gradeColor};font-weight:700;">${grade}</span></div>
@@ -830,7 +830,7 @@ class QuizUI {
         doc.setFillColor(13, 13, 26);
         doc.rect(0, 0, W, 58, 'F');
         doc.setTextColor(129, 140, 248); doc.setFontSize(15); doc.setFont('helvetica', 'bold');
-        doc.text('GrantApp AI', M, 36);
+        doc.text('jambgranted', M, 36);
         doc.setTextColor(100, 116, 139); doc.setFontSize(8.5); doc.setFont('helvetica', 'normal');
         doc.text(`JAMB Practice Test Results — ${today}`, M, 50);
         y = 76;
@@ -910,10 +910,10 @@ class QuizUI {
         const pages = doc.internal.getNumberOfPages();
         for (let p = 1; p <= pages; p++) {
             doc.setPage(p); doc.setFontSize(7); doc.setTextColor(55, 55, 75);
-            doc.text('GrantApp AI · 100 Days to UTME', M, H - 14);
+            doc.text('jambgranted · 100 Days to UTME', M, H - 14);
             doc.text(`Page ${p} of ${pages}`, W - M, H - 14, { align: 'right' });
         }
-        doc.save(`GrantApp_MEPC_${today}.pdf`);
+        doc.save(`jambgranted_MEPC_${today}.pdf`);
     }
 }
 

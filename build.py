@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build.py — GrantApp AI UTME Quiz Generator
+build.py — jambgranted UTME Quiz Generator
 Fisher-Yates shuffle done HERE in Python at build time.
 JS has NOTHING to do with question loading or option shuffling.
 All routing via plain href links. Zero JS routing.
@@ -447,7 +447,7 @@ def build_quiz_html(title, subject_display, back_href, duration_seconds, questio
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>{title} — JAMB Practice · GrantApp AI</title>
+    <title>{title} — JAMB Practice · jambgranted</title>
     <link rel="stylesheet" href="quiz-styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
