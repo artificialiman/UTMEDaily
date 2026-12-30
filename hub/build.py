@@ -18,7 +18,7 @@ PAGE = """<!DOCTYPE html>
 <noscript><meta http-equiv="refresh" content="0; url={url}"></noscript>
 <link rel="stylesheet" href="/hub/hub.css">
 </head>
-<body data-name="{name}" data-url="{url}" data-other="{other}">
+<body data-name="{name}" data-url="{url}" data-other="{other}" data-from="{from_}" data-project="{project}" data-server="{server}">
 <main class="go">
 <h1>{name}</h1>
 <p id="say" role="status">Opening {name}</p>
@@ -35,7 +35,7 @@ PAGE = """<!DOCTYPE html>
 want = {}
 for r in cfg["redirects"]:
     p = by[r["project"]]
-    want[r["from"]] = PAGE.format(**{k: html.escape(p.get(k, ""), quote=True) for k in ("name", "what", "url", "other")}, support=html.escape(cfg["support"], quote=True))
+    want[r["from"]] = PAGE.format(**{k: html.escape(p.get(k, ""), quote=True) for k in ("name", "what", "url", "other")}, support=html.escape(cfg["support"], quote=True), from_=r["from"], project=r["project"], server=html.escape(cfg.get("server", ""), quote=True))
 go = os.path.join(ROOT, "go")
 if "--check" in sys.argv:
     have = {d: open(os.path.join(go, d, "index.html"), encoding="utf-8").read() for d in os.listdir(go)}
