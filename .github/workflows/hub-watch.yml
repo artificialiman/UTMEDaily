@@ -1,0 +1,33 @@
+# Asks each project address if it is up, twice an hour, and keeps the record on the branch hub-log (one commit, replaced each time).
+# The site reads it from there, so a check never rebuilds the site.
+name: hub-watch
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["hub/**", ".github/workflows/hub-watch.yml"]
+permissions:
+  contents: write
+concurrency: hub-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hub
+      - name: Check every address
+        run: |
+          mkdir /tmp/log && cd /tmp/log && git init -q -b hub-log
+          curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/hub-log/hub-log.json" -o hub-log.json || rm -f hub-log.json
+          python3 "$GITHUB_WORKSPACE/hub/watch.py" /tmp/log/hub-log.json
+      - name: Keep the record
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/log && git add hub-log.json
+          git -c user.name=hub-watch -c user.email=hub-watch@users.noreply.github.com commit -qm "Checked $(date -u +%FT%H:%MZ)"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" hub-log
