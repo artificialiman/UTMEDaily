@@ -40,11 +40,15 @@ def record(log, now, results):
         else:
             since = old["since"]
         sites[pid] = {"up": up, "since": since, "ms": ms, "note": str(note)}
+        line = log.setdefault("series", {}).setdefault(pid, [])
+        line.append([int(now.timestamp() // 60), ms if up else -1])
+        log["series"][pid] = [r for r in line if r[0] > now.timestamp() / 60 - 1440]
         d = days.setdefault(day, {}).setdefault(pid, [0, 0])
         d[0] += 1
         d[1] += up
     for pid in [p for p in sites if p not in results]:
         del sites[pid]
+        log.get("series", {}).pop(pid, None)
     first = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
     log["days"] = {k: v for k, v in sorted(days.items()) if k > first}
     log["events"], log["checked"] = events[:KEEP_EVENTS], stamp
